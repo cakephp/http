@@ -471,7 +471,8 @@ class ServerRequest implements ServerRequestInterface
     public function is(array|string $type, mixed ...$args): bool
     {
         if (is_array($type)) {
-            return array_any($type, $this->is(...));
+            // @mago-expect lint:prefer-first-class-callable Variadic is() would forward the array key to the detector.
+            return array_any($type, fn(string $name): bool => $this->is($name));
         }
 
         $type = strtolower($type);
@@ -632,7 +633,8 @@ class ServerRequest implements ServerRequestInterface
      */
     public function isAll(array $types): bool
     {
-        return array_all($types, $this->is(...));
+        // @mago-expect lint:prefer-first-class-callable Variadic is() would forward the array key to the detector.
+        return array_all($types, fn(string $type): bool => $this->is($type));
     }
 
     /**
